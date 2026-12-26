@@ -60,7 +60,7 @@ export default function BlockEntry({post, depth = 0, isConnection = false}) {
     <p>Published at <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>.<br />Last updated at <time dateTime={post._updatedAt}>{formatDate(post._updatedAt)}</time>.</p>
     
     <p>{isConnection ? (
-      <CloseConnection category={post.category.slug} slug={post.slug} title={post.title} />
+      <CloseConnection category={post.category.slug} slug={post.slug} title={post.title} className={styles.close} />
     ) : (
       <Link className={styles.close} href={`/${post.category.slug}`}>Close</Link>
     )}</p>

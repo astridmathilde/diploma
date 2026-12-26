@@ -1,5 +1,6 @@
 import IconExternal from "@/components/icons/icon-external";
 import Link from "next/link";
+import { Suspense } from "react";
 import { PortableText } from 'next-sanity';
 
 import BackLink from "@/components/backlink";
@@ -65,7 +66,9 @@ export default async function PageLayout({ children }) {
     <div className="columns">
     <header id="site-header">
     <h1>{title}</h1>
+    <Suspense fallback={null}>
     <BackLink categories={categories.map(({slug, name}) => ({slug, name}))} />
+    </Suspense>
     <div className="header-content">
     <p>{subtitle}.<br /><PortableText value={description} components={inlineComponents(description)} /></p>
     

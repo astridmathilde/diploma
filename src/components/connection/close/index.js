@@ -4,7 +4,7 @@ import Link from 'next/link'
 import {usePathname, useRouter, useSearchParams} from 'next/navigation'
 import {useEffect, useRef, useTransition} from 'react'
 
-export default function CloseConnection({category, slug, title}) {
+export default function CloseConnection({category, slug, title, className}) {
   const pathname = usePathname()
   const router = useRouter()
   const searchParams = useSearchParams()
@@ -38,6 +38,7 @@ export default function CloseConnection({category, slug, title}) {
   return (
     <Link
     href={href}
+    className={className}
     aria-label={`Close: ${title}`}
     onClick={(event) => {
       event.preventDefault()

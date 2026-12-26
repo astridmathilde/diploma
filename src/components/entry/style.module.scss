@@ -29,13 +29,13 @@
     margin-top: 2em;
   }
 
-  &:not(:first-child) {
-    display: none;
-
-    @media all and (min-width: variables.$screen-columns) {
-      display: block;
+  &:not(:last-child) {
+    @media all and (max-width: variables.$screen-columns) {
+      display: none;
     }
+  }
 
+  &:not(:first-child) {
     &:focus-visible {
       outline: 0.5px solid currentcolor;
       outline-offset: 4px;
