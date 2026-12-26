@@ -69,6 +69,7 @@ export default async function PageLayout({ children }) {
     <div className="header-content">
     <p>{subtitle}.<br /><PortableText value={description} components={inlineComponents(description)} /></p>
     
+    <h2>Index</h2>
     <nav className="categories">
     <ul>
     {categories.map((category) => (
