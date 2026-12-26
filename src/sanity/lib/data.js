@@ -31,3 +31,14 @@ export const getPosts = cache(async () => {
   });
   return result;
 })
+
+export const getCategoryPosts = cache(async (category) => {
+  const posts = await getPosts()
+  const categoryPosts = posts.filter((post) => post.category.slug === category)
+  if (!categoryPosts.length) return null
+  return {
+    slug: category,
+    name: categoryPosts[0].category.name,
+    posts: categoryPosts,
+  }
+})

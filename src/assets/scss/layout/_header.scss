@@ -4,7 +4,10 @@
   @media all and (min-width: variables.$screen-columns) {
     overflow-y: scroll;
     overflow-x: hidden;
-    min-width: 34ch;
+    flex: 0 0 variables.$column-width;
+    width: variables.$column-width;
+    min-width: variables.$column-width;
+    max-width: variables.$column-width;
     padding-right: 1.4em;
     padding-bottom: 2.4em;
   }

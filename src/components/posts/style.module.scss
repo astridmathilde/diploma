@@ -1,0 +1,45 @@
+@use "../../assets/scss/base/variables";
+
+.posts {
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+    padding: 0;
+
+    li {
+      list-style: none;
+    }
+  }
+
+  .active {
+    text-decoration: none;
+  }
+
+  footer {
+    margin-top: 2em;
+  }
+
+  @media all and (max-width: variables.$screen-columns) {
+    .close {
+      display: none;
+    }
+  }
+
+  @media all and (min-width: variables.$screen-columns) {
+    overflow-y: scroll;
+    overflow-x: hidden;
+    flex: 0 0 variables.$column-width;
+    width: variables.$column-width;
+    min-width: variables.$column-width;
+    max-width: variables.$column-width;
+    padding-right: 1.4em;
+    padding-bottom: 2.4em;
+  }
+}
+
+@media all and (max-width: variables.$screen-columns) {
+  .hiddenOnMobile {
+    display: none;
+  }
+}

@@ -1,8 +1,8 @@
-import { formatDate } from '@/lib/date';
 import IconExternal from "@/components/icons/icon-external";
 import Link from "next/link";
 import { PortableText } from 'next-sanity';
 
+import BackLink from "@/components/backlink";
 import { components } from "@/components/entry";
 import { getPosts, getSiteSettings } from "@/sanity/lib/data";
 import {
@@ -65,28 +65,19 @@ export default async function PageLayout({ children }) {
     <div className="columns">
     <header id="site-header">
     <h1>{title}</h1>
-    <Link href="/" className="back mono"><span role="img" aria-hidden="true">{"<"} </span>Back to index</Link>
+    <BackLink categories={categories.map(({slug, name}) => ({slug, name}))} />
     <div className="header-content">
     <p>{subtitle}.<br /><PortableText value={description} components={inlineComponents(description)} /></p>
     
+    <nav className="categories">
+    <ul>
     {categories.map((category) => (
-      <div key={category.slug}>
-      <h2>{category.name}</h2>
-      <ul>
-      {category.posts.map((post) => (
-        <li key={post._id}>
-        <Link href={`/${category.slug}/${post.slug}`}>{post.title}</Link>
-        {post.publishedAt ? (
-          <>
-          {' '}
-          <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
-          </>
-        ) : null}
-        </li>
-      ))}
-      </ul>
-      </div>
+      <li key={category.slug}>
+      <Link href={`/${category.slug}`}>{category.name}</Link>
+      </li>
     ))}
+    </ul>
+    </nav>
     
     <div key="resources">
     <h2>Resources</h2>

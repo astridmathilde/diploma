@@ -29,7 +29,7 @@ export default function OpenConnection({category, slug, depth = 0, children}) {
     <Link
     href={`/${pair}`}
     onClick={(event) => {
-      if (!window.matchMedia('(min-width: 540px)').matches) return
+      if (!window.matchMedia('(min-width: 777px)').matches) return
       event.preventDefault()
       const existing = (searchParams.get('connection') ?? '').split(',').filter(Boolean)
       const open = existing.indexOf(pair)

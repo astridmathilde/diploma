@@ -1,6 +1,7 @@
 import {notFound} from 'next/navigation'
-import {getPost} from '@/sanity/lib/data'
+import {getCategoryPosts, getPost} from '@/sanity/lib/data'
 import BlockEntry from '@/components/entry'
+import CategoryPosts from '@/components/posts'
 
 export async function generateMetadata({params}) {
   const {category, slug} = await params
@@ -17,6 +18,8 @@ export default async function PostPage({params, searchParams}) {
     notFound()
   }
   
+  const categoryData = await getCategoryPosts(category)
+  
   const pairs = String(connection ?? '')
   .split(',')
   .filter(Boolean)
@@ -28,6 +31,15 @@ export default async function PostPage({params, searchParams}) {
   )
   
   return (
+    <>
+    {categoryData ? (
+      <CategoryPosts
+        category={categoryData}
+        posts={categoryData.posts}
+        activeSlug={slug}
+        secondary
+      />
+    ) : null}
     <main>
     <BlockEntry post={post} />
     
@@ -35,5 +47,6 @@ export default async function PostPage({params, searchParams}) {
       post ? <BlockEntry key={pairs[i].join('/')} post={post} isConnection depth={i + 1} /> : null
     )}
     </main>
+    </>
   )
 }
