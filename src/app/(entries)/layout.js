@@ -6,13 +6,6 @@ import ActiveLink from "@/components/active-link";
 import BackLink from "@/components/backlink";
 import { components } from "@/components/entry";
 import { getCategories, getSiteSettings } from "@/sanity/lib/data";
-import {
-  siteDescriptionDefault,
-  siteFooterDefault,
-  siteResourcesDefault,
-  siteSubtitleDefault,
-  siteTitleDefault,
-} from "@/sanity/lib/defaults";
 import "@/assets/scss/global.scss";
 
 const inlineComponents = (blocks) => {
@@ -32,15 +25,11 @@ export default async function PageLayout({ children }) {
   const categories = await getCategories()
   const settings = await getSiteSettings()
 
-  const title = settings?.title || siteTitleDefault
-  const subtitle = settings?.subtitle || siteSubtitleDefault
-  const description = settings?.description?.length
-    ? settings.description
-    : siteDescriptionDefault
-  const resources = settings?.resources?.length
-    ? settings.resources
-    : siteResourcesDefault
-  const footer = settings?.footer?.length ? settings.footer : siteFooterDefault
+  const title = settings?.title
+  const subtitle = settings?.subtitle
+  const description = settings?.description
+  const resources = settings?.resources ?? []
+  const footer = settings?.footer ?? []
 
   return (
     <>    
