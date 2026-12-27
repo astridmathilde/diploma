@@ -5,7 +5,7 @@ import { PortableText } from 'next-sanity';
 import ActiveLink from "@/components/active-link";
 import BackLink from "@/components/backlink";
 import { components } from "@/components/entry";
-import { getPosts, getSiteSettings } from "@/sanity/lib/data";
+import { getCategories, getSiteSettings } from "@/sanity/lib/data";
 import {
   siteDescriptionDefault,
   siteFooterDefault,
@@ -29,7 +29,7 @@ const inlineComponents = (blocks) => {
 }
 
 export default async function PageLayout({ children }) {
-  const posts = await getPosts()
+  const categories = await getCategories()
   const settings = await getSiteSettings()
 
   const title = settings?.title || siteTitleDefault
@@ -42,25 +42,6 @@ export default async function PageLayout({ children }) {
     : siteResourcesDefault
   const footer = settings?.footer?.length ? settings.footer : siteFooterDefault
 
-  const categories = []
-  const bySlug = new Map()
-  for (const post of posts) {
-    if (!bySlug.has(post.category.slug)) {
-      bySlug.set(post.category.slug, {
-        slug: post.category.slug,
-        name: post.category.name,
-        posts: [],
-      })
-      categories.push(bySlug.get(post.category.slug))
-    }
-    bySlug.get(post.category.slug).posts.push(post)
-  }
-  
-  const lastUpdated = (category) =>
-    Math.max(...category.posts.map((post) => new Date(post.publishedAt ?? 0).getTime()))
-  
-   categories.sort((a, b) => lastUpdated(b) - lastUpdated(a))
-  
   return (
     <>    
     <div className="columns">

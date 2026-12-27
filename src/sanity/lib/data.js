@@ -42,3 +42,18 @@ export const getCategoryPosts = cache(async (category) => {
     posts: categoryPosts,
   }
 })
+
+export const getCategories = cache(async () => {
+  const posts = await getPosts()
+  const bySlug = new Map()
+  for (const post of posts) {
+    const {slug, name} = post.category
+    if (!bySlug.has(slug)) {
+      bySlug.set(slug, {slug, name, posts: []})
+    }
+    bySlug.get(slug).posts.push(post)
+  }
+  const lastUpdated = (category) =>
+    Math.max(...category.posts.map((post) => new Date(post.publishedAt ?? 0).getTime()))
+  return [...bySlug.values()].sort((a, b) => lastUpdated(b) - lastUpdated(a))
+})

@@ -1,5 +1,6 @@
 import {notFound} from 'next/navigation'
 import {getCategoryPosts, getPost} from '@/sanity/lib/data'
+import {parseConnections} from '@/lib/connections'
 import BlockEntry from '@/components/entry'
 import CategoryPosts from '@/components/posts'
 
@@ -20,9 +21,7 @@ export default async function PostPage({params, searchParams}) {
   
   const categoryData = await getCategoryPosts(category)
   
-  const pairs = String(connection ?? '')
-  .split(',')
-  .filter(Boolean)
+  const pairs = parseConnections(connection)
   .map((pair) => pair.split('/'))
   .filter((parts) => parts.length === 2 && parts.every(Boolean))
   

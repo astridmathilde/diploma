@@ -3,12 +3,12 @@
 import Link from 'next/link'
 import {usePathname, useSearchParams} from 'next/navigation'
 
+import {parseConnections} from '@/lib/connections'
+
 export default function BackLink({categories = []}) {
   const pathname = usePathname()
   const searchParams = useSearchParams()
-  const connections = (searchParams.get('connection') ?? '')
-    .split(',')
-    .filter(Boolean)
+  const connections = parseConnections(searchParams.get('connection'))
 
   if (connections.length) {
     const remaining = connections.slice(0, -1)

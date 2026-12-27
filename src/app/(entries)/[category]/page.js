@@ -19,7 +19,7 @@ export default async function CategoryPage({params}) {
 
   return (
     <main>
-      <CategoryPosts category={category} posts={category.posts} showClose />
+      <CategoryPosts category={category} posts={category.posts} />
     </main>
   )
 }
