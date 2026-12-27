@@ -70,7 +70,10 @@ export default async function PageLayout({ children }) {
     <BackLink categories={categories.map(({slug, name}) => ({slug, name}))} />
     </Suspense>
     <div className="header-content">
-    <p>{subtitle}.<br /><PortableText value={description} components={inlineComponents(description)} /></p>
+    {subtitle ? (
+      <p>{subtitle}.</p>
+      ) : ""}
+    <p><PortableText value={description} components={inlineComponents(description)} /></p>
     
     <h2>Index</h2>
     <nav className="categories">

@@ -18,8 +18,7 @@ export const siteSettings = defineType({
       name: 'subtitle',
       title: 'Subtitle',
       description: 'Short tagline shown as the first line of the site description and appended to the meta title',
-      type: 'string',
-      validation: (rule) => rule.required().error('The site needs a subtitle'),
+      type: 'string'
     }),
     defineField({
       name: 'description',
