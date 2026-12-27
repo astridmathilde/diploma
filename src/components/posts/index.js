@@ -3,7 +3,7 @@ import Link from 'next/link'
 import {formatDate} from '@/lib/date'
 import styles from './style.module.scss'
 
-export default function CategoryPosts({category, posts, secondary = false}) {
+export default function CategoryPosts({category, posts, activeSlug, secondary = false}) {
   return (
     <section className={`${styles.posts} ${secondary ? styles.hiddenOnMobile : ''}`}>
     <h2>{category.name}</h2>
@@ -12,8 +12,8 @@ export default function CategoryPosts({category, posts, secondary = false}) {
       <li key={post._id}>
       <Link
       href={`/${category.slug}/${post.slug}`}
-      aria-current={post.slug}
-      className={post.slug}
+      aria-current={post.slug === activeSlug ? 'page' : undefined}
+      className={post.slug === activeSlug ? "active" : undefined}
       >
       {post.title}
       </Link>

@@ -32,7 +32,8 @@ html {
 
         &:hover,
         &:focus,
-        &:active {
+        &:active,
+        &.active {
           text-decoration-color: variables.$color-dark;
         }
       }
@@ -74,7 +75,8 @@ html {
 
         &:hover,
         &:focus,
-        &:active {
+        &:active,
+        &.active {
           text-decoration-color: variables.$color;
         }
       }
