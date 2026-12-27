@@ -1,22 +1,19 @@
 import Link from 'next/link'
 
+import ActiveLink from '@/components/active-link'
 import {formatDate} from '@/lib/date'
 import styles from './style.module.scss'
 
-export default function CategoryPosts({category, posts, activeSlug, secondary = false}) {
+export default function CategoryPosts({category, posts, secondary = false}) {
   return (
     <section className={`${styles.posts} ${secondary ? styles.hiddenOnMobile : ''}`}>
     <h2>{category.name}</h2>
     <ul>
     {posts.map((post) => (
       <li key={post._id}>
-      <Link
-      href={`/${category.slug}/${post.slug}`}
-      aria-current={post.slug === activeSlug ? 'page' : undefined}
-      className={post.slug === activeSlug ? "active" : undefined}
-      >
+      <ActiveLink href={`/${category.slug}/${post.slug}`}>
       {post.title}
-      </Link>
+      </ActiveLink>
       {post.publishedAt ? (
         <>
         {' '}

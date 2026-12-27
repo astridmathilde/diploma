@@ -1,8 +1,8 @@
 import IconExternal from "@/components/icons/icon-external";
-import Link from "next/link";
 import { Suspense } from "react";
 import { PortableText } from 'next-sanity';
 
+import ActiveLink from "@/components/active-link";
 import BackLink from "@/components/backlink";
 import { components } from "@/components/entry";
 import { getPosts, getSiteSettings } from "@/sanity/lib/data";
@@ -80,7 +80,7 @@ export default async function PageLayout({ children }) {
     <ul>
     {categories.map((category) => (
       <li key={category.slug}>
-      <Link href={`/${category.slug}`}>{category.name}</Link>
+      <ActiveLink href={`/${category.slug}`}>{category.name}</ActiveLink>
       </li>
     ))}
     </ul>

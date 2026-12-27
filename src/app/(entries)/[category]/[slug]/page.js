@@ -36,7 +36,6 @@ export default async function PostPage({params, searchParams}) {
       <CategoryPosts
         category={categoryData}
         posts={categoryData.posts}
-        activeSlug={slug}
         secondary
       />
     ) : null}
